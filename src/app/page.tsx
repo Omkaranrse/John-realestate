@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Check,
   Phone,
   ShieldCheck,
   Star,
@@ -25,14 +24,6 @@ export const metadata: Metadata = {
   description:
     "Established in 2014, John Real Estate is a MahaRERA-registered real estate advisory in Thane, Mumbai & Beyond. Defined By Trust | Driven By Expertise.",
 };
-
-const APPROACH_HIGHLIGHTS = [
-  "Luxury and premium transactions",
-  "Resale advisory",
-  "NRI transactions",
-  "Property management",
-  "Commercial and warehousing solutions",
-];
 
 const DIFFERENTIATORS = [
   {
@@ -171,59 +162,6 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTRODUCTION (OUR APPROACH) */}
-      <section className="py-20 lg:py-28 border-b border-hairline">
-        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <Reveal className="lg:col-span-6">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-hairline bg-stone">
-              <Image
-                src="/images/editorial/approach-interior.jpg"
-                alt="Sunlit contemporary residence opening onto a private terrace"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.08} className="lg:col-span-6 space-y-6">
-            <p className="eyebrow">OUR APPROACH</p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-medium leading-[1.12] tracking-tight text-charcoal">
-              More Than Realtors. We&apos;re Your Advisors.
-            </h2>
-
-            <p className="text-base sm:text-lg leading-relaxed text-charcoal/85">
-              At John Real Estate, we believe real estate is not about
-              transactions. It&apos;s about relationships. Since 2014, we have
-              built our reputation on trust, professionalism and advisory-driven
-              solutions.
-            </p>
-
-            <ul className="pt-2 space-y-3 border-t border-hairline">
-              {APPROACH_HIGHLIGHTS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-center gap-3 pt-1 text-sm sm:text-base text-charcoal"
-                >
-                  <Check className="h-4 w-4 text-bronze shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-4">
-              <Link
-                href="/about-john-real-estate-top-agent-thane/"
-                className="inline-flex items-center gap-2 bg-charcoal text-ivory px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-bronze transition-colors"
-              >
-                <span>Discover Our Story</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </Reveal>
         </div>
       </section>
 

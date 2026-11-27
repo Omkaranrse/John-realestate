@@ -19,8 +19,8 @@ const config: Config = {
         hairline: "#E2DFD7",
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-site)"],
+        sans: ["var(--font-site)"],
       },
       maxWidth: {
         editorial: "1360px",
