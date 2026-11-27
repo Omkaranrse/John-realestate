@@ -61,30 +61,48 @@ export default function HomePage() {
   return (
     <div className="bg-ivory">
       {/* SECTION 1: HERO */}
-      <section className="relative min-h-[88vh] lg:min-h-[94vh] flex items-end pb-16 sm:pb-24 pt-36 overflow-hidden bg-dark-surface text-ivory">
-        {/* Background Architectural Imagery */}
+      <section className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#121412] text-ivory">
+        {/* Crisp Full-Bleed Architectural Twilight Photograph */}
         <div className="absolute inset-0">
           <Image
-            src="/images/editorial/hero-skyline-crop.png"
-            alt="Contemporary residential high-rise towers in Thane seen from a stone balcony"
+            src="/images/editorial/hero-architecture.jpg"
+            alt="Luxury glass and bronze residential high-rise towers overlooking lush green hills at golden twilight from a stone terrace"
             fill
             priority
+            quality={92}
             sizes="100vw"
-            className="object-cover object-right opacity-80"
+            className="object-cover object-[62%_center] sm:object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1A1B19] via-[#1A1B19]/88 to-[#1A1B19]/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1A1B19]/90 via-transparent to-[#1A1B19]/45" />
+          {/* Balanced Directional Scrims — keep skyline & terrace luminous */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1110]/88 via-[#0F1110]/45 to-transparent sm:w-[72%]" />
+          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#0F1110]/60 via-[#0F1110]/20 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#0F1110]/92 via-[#0F1110]/45 to-transparent" />
         </div>
 
-        <div className="editorial-container relative z-10">
-          <div className="max-w-2xl space-y-6">
-            <p className="eyebrow">THANE&apos;S REAL ESTATE ADVISORY</p>
+        {/* Spacer preserving clearance below floating Liquid Gold navbar */}
+        <div className="h-28 sm:h-32 shrink-0" aria-hidden="true" />
 
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[68px] font-medium leading-[1.06] tracking-tight text-white">
-              Real Estate Decisions Deserve Better Advice.
+        {/* Monumental Foreground Editorial Content */}
+        <div className="editorial-container relative z-10 py-10 sm:py-14 my-auto">
+          <div className="max-w-2xl space-y-7">
+            <div className="flex items-center gap-3.5">
+              <span
+                className="h-px w-8 bg-[#C6A97A] shrink-0"
+                aria-hidden="true"
+              />
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#DFC99B]">
+                Thane&apos;s Real Estate Advisory · Est. {siteConfig.established}
+              </p>
+            </div>
+
+            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[72px] xl:text-[78px] font-medium leading-[1.01] tracking-[-0.02em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]">
+              Real Estate Decisions Deserve{" "}
+              <span className="italic font-normal text-[#EFE4CE]">
+                Better Advice.
+              </span>
             </h1>
 
-            <p className="text-base sm:text-lg leading-relaxed text-ivory/80 max-w-xl">
+            <p className="text-base sm:text-lg leading-relaxed text-[#F7F6F2]/88 max-w-xl font-normal">
               From finding the right home to making strategic property decisions,
               we bring clarity, expertise and trust to every step of your real
               estate journey.
@@ -93,26 +111,64 @@ export default function HomePage() {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href="/properties/"
-                className="inline-flex items-center justify-center gap-2 bg-bronze text-white px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-bronze-dark transition-colors"
+                className="group inline-flex items-center justify-center gap-2.5 bg-[#F7F6F2] text-[#20211F] px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-[#C6A97A] hover:text-white transition-all duration-300 shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
               >
                 <span>Explore Properties</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
               <Link
                 href="/contact-john-real-estate-thane/"
-                className="inline-flex items-center justify-center border border-white/40 px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-white hover:text-charcoal transition-colors"
+                className="inline-flex items-center justify-center border border-white/30 bg-white/[0.06] backdrop-blur-md px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white hover:bg-white hover:text-[#20211F] transition-all duration-300"
               >
                 Speak With an Advisor
               </Link>
             </div>
+          </div>
+        </div>
 
-            <div className="pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs tracking-wide text-ivory/75">
-              <span className="inline-flex items-center gap-2 font-medium text-ivory">
-                <ShieldCheck className="h-4 w-4 text-bronze" />
-                Trusted Real Estate Advisors Since 2014
-              </span>
-              <span className="hidden sm:inline text-white/30">·</span>
-              <span>MahaRERA Reg. No. {siteConfig.mahareraNumber}</span>
+        {/* Architectural Bottom Specification Bar (kept clear of bottom-right WhatsApp widget) */}
+        <div className="relative z-10 border-t border-white/15 bg-[#111311]/70 backdrop-blur-md">
+          <div className="editorial-container py-5 sm:py-6 lg:pr-56">
+            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 items-center">
+              <div className="flex items-center gap-3 sm:border-r sm:border-white/15 sm:pr-5">
+                <ShieldCheck className="h-4 w-4 text-[#C6A97A] shrink-0" />
+                <div>
+                  <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#DFC99B]">
+                    Advisory Legacy
+                  </span>
+                  <span className="block text-xs sm:text-[13px] font-medium text-white mt-0.5">
+                    Trusted Real Estate Advisors Since {siteConfig.established}
+                  </span>
+                </div>
+              </div>
+
+              <div className="sm:border-r sm:border-white/15 sm:pr-5">
+                <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#DFC99B]">
+                  MahaRERA Registration
+                </span>
+                <span className="block text-xs sm:text-[13px] font-medium text-white mt-0.5">
+                  Reg. No. {siteConfig.mahareraNumber}
+                </span>
+              </div>
+
+              <div className="lg:border-r lg:border-white/15 lg:pr-5">
+                <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#DFC99B]">
+                  Advisory Markets
+                </span>
+                <span className="block text-xs sm:text-[13px] font-medium text-white mt-0.5">
+                  Thane · Mumbai &amp; Beyond
+                </span>
+              </div>
+
+              <div className="hidden lg:flex justify-start">
+                <a
+                  href="#featured-properties"
+                  className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F7F6F2]/85 hover:text-[#DFC99B] transition-colors"
+                >
+                  <span>Curated Residences</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 rotate-90 transition-transform duration-300 group-hover:translate-y-0.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -172,7 +228,10 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 3: FEATURED PROPERTIES */}
-      <section className="py-20 lg:py-28 bg-stone/60 border-b border-hairline">
+      <section
+        id="featured-properties"
+        className="py-20 lg:py-28 bg-stone/60 border-b border-hairline"
+      >
         <div className="editorial-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <SectionHeader
