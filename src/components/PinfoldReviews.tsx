@@ -153,9 +153,6 @@ const DEFAULT_PLAY: Required<PinfoldPlayOptions> = {
   toolInk: "#20211F",
 };
 
-const HAND_FONT =
-  "'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive";
-
 const TAPE_EDGE =
   "polygon(3% 0, 97% 0, 100% 20%, 97% 40%, 100% 60%, 97% 80%, 100% 100%, 3% 100%, 0 80%, 3% 60%, 0 40%, 3% 20%)";
 
@@ -898,10 +895,7 @@ function LiveNote({
             {/* Handwritten Sticky-Note Copy */}
             <p
               className="m-0 overflow-hidden flex-1 min-h-0 text-[14.5px] leading-[1.42]"
-              style={{
-                color: paper.ink,
-                fontFamily: HAND_FONT,
-              }}
+              style={{ color: paper.ink }}
             >
               {displayedText}
             </p>

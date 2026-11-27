@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -76,137 +73,94 @@ function StatIcon({ type }: { type: CardStat["icon"] }) {
 }
 
 export function PropertyCard({ property }: PropertyCardProps) {
-  const [isHovered, setIsHovered] = useState(false);
+  const href = `/property/${property.slug}/`;
   const stats = getVerifiedStats(property);
+  const imageSizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw";
 
   return (
     <article
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex h-full w-full flex-col overflow-hidden rounded-[24px] bg-[#20221F] text-ivory transition-[border-color,box-shadow] duration-300 ease-out"
-      style={{
-        border: isHovered
-          ? "1.5px solid #C4A577"
-          : "1.5px solid rgba(255, 255, 255, 0.14)",
-        boxShadow: isHovered
-          ? "0 0 0 1px rgba(196, 165, 119, 0.7), 0 0 32px rgba(168, 139, 99, 0.32), 0 18px 40px rgba(20, 21, 19, 0.32)"
-          : "0 14px 34px rgba(20, 21, 19, 0.2)",
-      }}
       aria-label={property.title}
+      className="group relative isolate flex h-full w-full flex-col overflow-hidden rounded-[24px] border border-white/40 bg-dark-surface text-ivory shadow-[0_14px_34px_rgba(20,21,19,0.2)] transition-[border-color,box-shadow] duration-300 hover:border-[#C4A577] hover:shadow-[0_18px_40px_rgba(20,21,19,0.28)] focus-within:border-[#C4A577]"
     >
-      {/* Subtle Top-Right Glow Orb (ported from EstateGlowCard without 3D motion) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-[90px] -right-[90px] h-[220px] w-[220px] rounded-full blur-[24px] transition-opacity duration-300"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(168, 139, 99, 0.42), transparent 70%)",
-          opacity: isHovered ? 0.9 : 0.42,
-        }}
-      />
-
-      {/* Upper Media Frame (steady 2D framing) */}
       <Link
-        href={`/property/${property.slug}/`}
-        className="relative block h-[240px] sm:h-[255px] w-full overflow-hidden bg-[#181917]"
+        href={href}
+        className="relative block h-[240px] w-full shrink-0 overflow-hidden bg-dark-surface focus-visible:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#DFC7A2] sm:h-[255px]"
       >
         <Image
           src={property.featuredImage}
           alt={property.title}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes={imageSizes}
           className="object-cover"
         />
-
         <div
           aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(20, 22, 19, 0.78) 0%, rgba(20, 22, 19, 0.12) 55%, rgba(20, 22, 19, 0) 100%)",
-          }}
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent"
         />
-
-        {/* Top-Left Glass Category Pill */}
-        <div
-          className="absolute top-4 left-4 max-w-[calc(100%-32px)] truncate rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white"
-          style={{
-            background: "rgba(28, 30, 27, 0.58)",
-            backdropFilter: "blur(10px)",
-            WebkitBackdropFilter: "blur(10px)",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
-          }}
-        >
+        <div className="absolute left-4 top-4 max-w-[calc(100%-2rem)] rounded-full border border-white/25 bg-black/65 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
           {property.category}
         </div>
-
-        {/* Bottom-Right Accent Price Pill */}
-        <div
-          className="absolute bottom-4 right-4 max-w-[calc(100%-32px)] truncate rounded-[14px] px-4 py-2 text-sm sm:text-base font-semibold tracking-wide text-white"
-          style={{
-            background: "linear-gradient(135deg, #B8986C, #8E714B)",
-            boxShadow: "0 10px 26px rgba(142, 113, 75, 0.38)",
-          }}
-        >
+        <div className="absolute bottom-9 right-4 max-w-[calc(100%-2rem)] rounded-[14px] border border-[#DFC7A2]/60 bg-[#352b21]/85 px-4 py-2 text-sm font-semibold tracking-wide text-[#F8E7CC] shadow-lg backdrop-blur-md sm:text-base">
           {property.startingPriceDisplay}
         </div>
       </Link>
 
-      {/* Lower Details Container */}
-      <div className="relative z-10 flex flex-1 flex-col p-6 sm:p-7">
-        <div className="flex items-center gap-1.5 text-xs text-[#C4A577] mb-2">
-          <MapPin className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">{property.location}</span>
-        </div>
+      <div className="relative isolate -mt-5 flex flex-1 flex-col overflow-hidden rounded-t-[20px]">
+        <Image
+          src={property.featuredImage}
+          alt=""
+          fill
+          sizes={imageSizes}
+          className="pointer-events-none -z-20 scale-110 object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 border-t border-white/30 bg-gradient-to-br from-[#292b27]/80 via-[#222420]/[0.88] to-[#191b18]/[0.96] backdrop-blur-xl"
+        />
 
-        <h3 className="font-serif text-[26px] sm:text-[28px] font-medium leading-[1.15] tracking-tight text-white">
-          <Link
-            href={`/property/${property.slug}/`}
-            className="hover:text-[#DFC7A2] transition-colors"
-          >
-            {property.title}
-          </Link>
-        </h3>
+        <div className="flex flex-1 flex-col p-6 sm:p-7">
+          <div className="mb-2 flex items-center gap-1.5 text-xs text-[#DFC7A2]">
+            <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            <span>{property.location}</span>
+          </div>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-ivory/75 line-clamp-3">
-          {property.shortDescription}
-        </p>
-
-        {/* 3 Glass Stat Tiles (Verified Project Specs Only) */}
-        <div className="mt-5 mb-6 grid grid-cols-3 gap-2.5">
-          {stats.map((item) => (
-            <div
-              key={item.label}
-              title={item.tooltip}
-              className="rounded-[14px] px-2 py-3 text-center transition-colors duration-300"
-              style={{
-                background: "rgba(255, 255, 255, 0.045)",
-                border: isHovered
-                  ? "1px solid rgba(196, 165, 119, 0.38)"
-                  : "1px solid rgba(255, 255, 255, 0.09)",
-              }}
+          <h3 className="font-serif text-[26px] font-medium leading-[1.15] tracking-tight text-white sm:text-[28px]">
+            <Link
+              href={href}
+              className="transition-colors hover:text-[#DFC7A2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC7A2]"
             >
-              <StatIcon type={item.icon} />
-              <div className="mt-1.5 truncate text-[11px] font-medium text-ivory/85">
-                {item.label}
-              </div>
-            </div>
-          ))}
-        </div>
+              {property.title}
+            </Link>
+          </h3>
 
-        {/* Full-Width Accent Action CTA */}
-        <Link
-          href={`/property/${property.slug}/`}
-          aria-label={`Explore ${property.title}`}
-          className="mt-auto flex w-full items-center justify-center gap-2 rounded-[16px] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-[filter] duration-200 hover:brightness-110"
-          style={{
-            background: "linear-gradient(135deg, #B8986C, #8E714B)",
-            boxShadow: "0 10px 26px rgba(142, 113, 75, 0.3)",
-          }}
-        >
-          <span>Explore Project</span>
-          <ArrowUpRight className="h-4 w-4" />
-        </Link>
+          <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-ivory/85">
+            {property.shortDescription}
+          </p>
+
+          <div className="mb-6 mt-5 grid grid-cols-3 gap-2.5">
+            {stats.map((item) => (
+              <div
+                key={item.label}
+                title={item.tooltip}
+                className="rounded-[14px] border border-white/15 bg-gradient-to-br from-white/[0.12] to-white/[0.04] px-1 py-3 text-center transition-colors duration-300 group-hover:border-[#C4A577]/45 sm:px-2"
+              >
+                <StatIcon type={item.icon} />
+                <div className="mt-1.5 text-[11px] font-medium leading-snug text-ivory">
+                  {item.label}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <Link
+            href={href}
+            aria-label={`Explore ${property.title}`}
+            className="mt-auto flex min-h-11 w-full items-center justify-center gap-2 rounded-[16px] border border-[#DFC7A2]/55 bg-gradient-to-br from-[#C4A577]/25 to-[#C4A577]/10 px-4 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.16em] text-[#F8E7CC] transition-colors hover:border-[#DFC7A2] hover:bg-[#C4A577]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC7A2]"
+          >
+            <span>Explore Project</span>
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </Link>
+        </div>
       </div>
     </article>
   );

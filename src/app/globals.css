@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-site: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive;
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: #F7F6F2;
@@ -12,14 +16,9 @@
   body {
     background-color: #F7F6F2;
     color: #20211F;
-    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-  }
-
-  h1, h2, h3, h4, .font-serif {
-    font-family: var(--font-serif), Georgia, serif;
   }
 
   ::selection {
