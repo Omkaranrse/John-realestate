@@ -153,6 +153,9 @@ const DEFAULT_PLAY: Required<PinfoldPlayOptions> = {
   toolInk: "#20211F",
 };
 
+const HAND_FONT =
+  "'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive";
+
 const TAPE_EDGE =
   "polygon(3% 0, 97% 0, 100% 20%, 97% 40%, 100% 60%, 97% 80%, 100% 100%, 3% 100%, 0 80%, 3% 60%, 0 40%, 3% 20%)";
 
@@ -225,11 +228,11 @@ function noteFrame(
   isSingleColumn: boolean
 ): { w: number; h: number } {
   if (isSingleColumn) {
-    return { w: Math.round(Math.min(size, 320)), h: 256 };
+    return { w: Math.round(Math.min(size, 320)), h: 272 };
   }
-  if (shape === "tall") return { w: Math.round(size * 0.9), h: Math.round(size * 1.1) };
-  if (shape === "wide") return { w: Math.round(size * 1.16), h: Math.round(size * 0.9) };
-  return { w: Math.round(size), h: Math.round(size * 0.98) };
+  if (shape === "tall") return { w: Math.round(size * 0.94), h: Math.round(size * 1.14) };
+  if (shape === "wide") return { w: Math.round(size * 1.16), h: Math.round(size * 0.96) };
+  return { w: Math.round(size), h: Math.round(size * 1.02) };
 }
 
 function noiseTile(
@@ -892,10 +895,13 @@ function LiveNote({
               </div>
             )}
 
-            {/* Editorial Copy */}
+            {/* Handwritten Sticky-Note Copy */}
             <p
-              className="font-serif text-[17px] leading-[1.35] text-charcoal m-0 overflow-hidden flex-1 min-h-0"
-              style={{ color: paper.ink }}
+              className="m-0 overflow-hidden flex-1 min-h-0 text-[14.5px] leading-[1.42]"
+              style={{
+                color: paper.ink,
+                fontFamily: HAND_FONT,
+              }}
             >
               {displayedText}
             </p>
@@ -1089,7 +1095,7 @@ export function PinfoldReviews({
   const effectiveInset = isSingleColumn ? 16 : board.inset;
   const topRoom = heading.show ? (isSingleColumn ? 104 : spread.headroom) : 0;
   const rows = Math.max(1, Math.ceil(notes.length / responsiveCols));
-  const rowPitch = isSingleColumn ? 276 : effectiveNoteSize * 1.15 + 24;
+  const rowPitch = isSingleColumn ? 294 : effectiveNoteSize * 1.18 + 24;
   const boardHeight = Math.round(
     effectiveInset * 2 + topRoom + rows * rowPitch + (play.tools ? 52 : 16)
   );
