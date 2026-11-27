@@ -158,6 +158,19 @@ const TAPE_EDGE =
 
 const tileCache: Record<string, string> = {};
 
+function r2(v: number): number {
+  return Math.round(v * 100) / 100;
+}
+
+function r3(v: number): number {
+  return Math.round(v * 1000) / 1000;
+}
+
+function px(v: number): string {
+  const rounded = r2(v);
+  return rounded === 0 ? "0px" : `${rounded}px`;
+}
+
 function clamp01(v: number): number {
   return Math.max(0, Math.min(1, v));
 }
@@ -194,11 +207,11 @@ function scatterSpots(
     const slot = (i % cols) + (cols - inRow) / 2;
     const jx = (grain(seed, i, 1) * 2 - 1) * 0.18 * loose;
     const jy = (grain(seed, i, 2) * 2 - 1) * 0.22 * loose;
-    const turn = (grain(seed, i, 3) * 2 - 1) * lean;
+    const turn = r2((grain(seed, i, 3) * 2 - 1) * lean);
 
     spots.push({
-      left: ((slot + 0.5 + jx) / cols) * 100,
-      top: ((row + 0.5 + jy) / rows) * 100,
+      left: r3(((slot + 0.5 + jx) / cols) * 100),
+      top: r3(((row + 0.5 + jy) / rows) * 100),
       turn,
     });
   }
@@ -212,11 +225,11 @@ function noteFrame(
   isSingleColumn: boolean
 ): { w: number; h: number } {
   if (isSingleColumn) {
-    return { w: Math.min(size, 320), h: 256 };
+    return { w: Math.round(Math.min(size, 320)), h: 256 };
   }
-  if (shape === "tall") return { w: size * 0.9, h: size * 1.1 };
-  if (shape === "wide") return { w: size * 1.16, h: size * 0.9 };
-  return { w: size, h: size * 0.98 };
+  if (shape === "tall") return { w: Math.round(size * 0.9), h: Math.round(size * 1.1) };
+  if (shape === "wide") return { w: Math.round(size * 1.16), h: Math.round(size * 0.9) };
+  return { w: Math.round(size), h: Math.round(size * 0.98) };
 }
 
 function noiseTile(
@@ -312,27 +325,27 @@ function paperEdges(depth: number, curl: boolean, raised: boolean): string {
   const inner =
     "inset 0 0 0 0.5px rgba(32,33,31,0.08), inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -14px 20px -16px rgba(0,0,0,0.14)";
   if (curl) {
-    return `${inner}, 0 1px 1.5px rgba(0,0,0,${Math.min(
-      0.28,
-      0.18 * s
-    )}), 0 ${3 * k}px ${6 * k}px rgba(0,0,0,${Math.min(0.2, 0.09 * s)})`;
+    return `${inner}, 0 1px 1.5px rgba(0,0,0,${r3(
+      Math.min(0.28, 0.18 * s)
+    )}), 0 ${r2(3 * k)}px ${r2(6 * k)}px rgba(0,0,0,${r3(
+      Math.min(0.2, 0.09 * s)
+    )})`;
   }
-  return `${inner}, 0 ${14 * s * k}px ${22 * s * k}px rgba(0,0,0,${Math.min(
-    0.45,
-    0.24 * s
-  )}), 0 2px 3px rgba(0,0,0,${Math.min(0.28, 0.13 * s)})`;
+  return `${inner}, 0 ${r2(14 * s * k)}px ${r2(22 * s * k)}px rgba(0,0,0,${r3(
+    Math.min(0.45, 0.24 * s)
+  )}), 0 2px 3px rgba(0,0,0,${r3(Math.min(0.28, 0.13 * s))})`;
 }
 
 function softShadow(depth: number, raised: boolean): string {
   const s = Math.max(0, depth) / 55;
   const k = raised ? 1.7 : 1;
-  return `inset 0 1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.04), 0 1px 2px rgba(24,22,40,${Math.min(
-    0.2,
-    0.06 * s
-  )}), 0 ${8 * k}px ${18 * k}px -6px rgba(24,22,40,${Math.min(
-    0.4,
-    0.16 * s
-  )}), 0 ${26 * k}px ${44 * k}px -18px rgba(24,22,40,${Math.min(0.5, 0.24 * s)})`;
+  return `inset 0 1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.04), 0 1px 2px rgba(24,22,40,${r3(
+    Math.min(0.2, 0.06 * s)
+  )}), 0 ${r2(8 * k)}px ${r2(18 * k)}px -6px rgba(24,22,40,${r3(
+    Math.min(0.4, 0.16 * s)
+  )}), 0 ${r2(26 * k)}px ${r2(44 * k)}px -18px rgba(24,22,40,${r3(
+    Math.min(0.5, 0.24 * s)
+  )})`;
 }
 
 function cardFill(
@@ -365,16 +378,15 @@ function liftedCorner(
   const flip = side === "left" ? -1 : 1;
   return {
     position: "absolute",
-    bottom: 9,
-    [side]: 7,
+    bottom: "9px",
+    [side]: "7px",
     width: "46%",
     height: "26%",
-    borderRadius: 4,
-    boxShadow: `0 ${15 * s * k}px ${13 * s * k}px rgba(0,0,0,${Math.min(
-      0.46,
-      0.3 * s
+    borderRadius: "4px",
+    boxShadow: `0 ${r2(15 * s * k)}px ${r2(13 * s * k)}px rgba(0,0,0,${r3(
+      Math.min(0.46, 0.3 * s)
     )})`,
-    transform: `rotate(${3.6 * flip}deg) skewX(${7 * flip}deg)`,
+    transform: `rotate(${r2(3.6 * flip)}deg) skewX(${r2(7 * flip)}deg)`,
     pointerEvents: "none",
   };
 }
@@ -387,9 +399,9 @@ function pinAnchor(
   kind: Required<PinfoldFastenersOptions>["kind"],
   size: number
 ): number {
-  if (kind === "ball") return size * 0.95;
-  if (kind === "tack") return size * 0.62;
-  return size * 0.78;
+  if (kind === "ball") return r2(size * 0.95);
+  if (kind === "tack") return r2(size * 0.62);
+  return r2(size * 0.78);
 }
 
 function topRoomFor(
@@ -397,7 +409,7 @@ function topRoomFor(
   padding: number
 ): number {
   if (hasPin(fasteners.kind)) {
-    return pinAnchor(fasteners.kind, fasteners.size) + fasteners.size * 0.55;
+    return r2(pinAnchor(fasteners.kind, fasteners.size) + fasteners.size * 0.55);
   }
   if (fasteners.kind === "tape") return padding + 10;
   return padding;
@@ -411,10 +423,10 @@ function pinParts(
   const S = size;
   const disc = (cx: number, cy: number, d: number): React.CSSProperties => ({
     position: "absolute",
-    left: cx - d / 2,
-    top: cy - d / 2,
-    width: d,
-    height: d,
+    left: px(cx - d / 2),
+    top: px(cy - d / 2),
+    width: px(d),
+    height: px(d),
     borderRadius: "50%",
   });
 
@@ -427,24 +439,24 @@ function pinParts(
   if (kind === "ball") {
     const cx = -S * 0.16;
     const cy = -S * 0.58;
-    const len = Math.hypot(cx, cy);
-    const ang = (Math.atan2(cy, cx) * 180) / Math.PI;
+    const len = r2(Math.hypot(cx, cy));
+    const ang = r2((Math.atan2(cy, cx) * 180) / Math.PI);
     const sx = S * 0.44;
     const sy = S * 0.32;
-    const slen = Math.hypot(sx, sy);
-    const sang = (Math.atan2(sy, sx) * 180) / Math.PI;
+    const slen = r2(Math.hypot(sx, sy));
+    const sang = r2((Math.atan2(sy, sx) * 180) / Math.PI);
     return [
       hole,
       {
         position: "absolute",
-        left: 0,
-        top: -0.75,
-        width: slen,
-        height: 1.5,
+        left: "0px",
+        top: "-0.75px",
+        width: px(slen),
+        height: "1.5px",
         transformOrigin: "0 50%",
         transform: `rotate(${sang}deg)`,
         background: "linear-gradient(90deg, rgba(0,0,0,0.32), rgba(0,0,0,0.08))",
-        borderRadius: 1,
+        borderRadius: "1px",
       },
       {
         ...disc(sx, sy, S * 0.95),
@@ -454,15 +466,15 @@ function pinParts(
       },
       {
         position: "absolute",
-        left: 0,
-        top: -1,
-        width: len,
-        height: 2,
+        left: "0px",
+        top: "-1px",
+        width: px(len),
+        height: "2px",
         transformOrigin: "0 50%",
         transform: `rotate(${ang}deg)`,
         background:
           "linear-gradient(180deg, #FDFDFD 0%, #B9BCC2 45%, #6E7178 100%)",
-        borderRadius: 1,
+        borderRadius: "1px",
       },
       {
         ...disc(cx, cy, S * 0.84),
@@ -512,8 +524,8 @@ function pinParts(
   const gy = -S * 0.36;
   const tx = -S * 0.2;
   const ty = -S * 0.46;
-  const len = Math.hypot(fx, fy);
-  const ang = (Math.atan2(fy, fx) * 180) / Math.PI;
+  const len = r2(Math.hypot(fx, fy));
+  const ang = r2((Math.atan2(fy, fx) * 180) / Math.PI);
 
   return [
     hole,
@@ -525,15 +537,15 @@ function pinParts(
     },
     {
       position: "absolute",
-      left: 0,
-      top: -1,
-      width: len,
-      height: 2,
+      left: "0px",
+      top: "-1px",
+      width: px(len),
+      height: "2px",
       transformOrigin: "0 50%",
       transform: `rotate(${ang}deg)`,
       background:
         "linear-gradient(180deg, #FFFFFF 0%, #B5B9C0 50%, #6A6E75 100%)",
-      borderRadius: 1,
+      borderRadius: "1px",
     },
     {
       ...disc(fx, fy, S),
@@ -772,14 +784,14 @@ function LiveNote({
     <div
       style={{
         position: "absolute",
-        left: `clamp(${box.w / 2 + 6}px, ${spot.left}%, calc(100% - ${
+        left: `clamp(${px(box.w / 2 + 6)}, ${spot.left}%, calc(100% - ${px(
           box.w / 2 + 6
-        }px))`,
-        top: `clamp(${box.h / 2 + 6}px, ${spot.top}%, calc(100% - ${
+        )}))`,
+        top: `clamp(${px(box.h / 2 + 6)}, ${spot.top}%, calc(100% - ${px(
           box.h / 2 + 6
-        }px))`,
-        width: 0,
-        height: 0,
+        )}))`,
+        width: "0px",
+        height: "0px",
         zIndex: layer,
         transition: calm
           ? "none"
@@ -944,9 +956,9 @@ function LiveNote({
               style={{
                 position: "absolute",
                 left: "50%",
-                top: pinAnchor(fasteners.kind, fasteners.size),
-                width: 0,
-                height: 0,
+                top: px(pinAnchor(fasteners.kind, fasteners.size)),
+                width: "0px",
+                height: "0px",
                 pointerEvents: "none",
               }}
             >
@@ -1204,13 +1216,13 @@ export function PinfoldReviews({
               style={{
                 position: "absolute",
                 left: "50%",
-                top: 12,
-                width: 0,
-                height: 0,
+                top: "12px",
+                width: "0px",
+                height: "0px",
                 pointerEvents: "none",
               }}
             >
-              {pinParts(fasteners.kind, pins[0], fasteners.size * 0.9).map(
+              {pinParts(fasteners.kind, pins[0], r2(fasteners.size * 0.9)).map(
                 (part, k) => (
                   <span key={k} style={part} />
                 )
