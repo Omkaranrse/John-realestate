@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { Check, ArrowUpRight, Phone } from "lucide-react";
 import { servicesData } from "@/data/services";
 import { siteConfig } from "@/data/site";
 import { nriAdvisoryFaqs } from "@/data/faqs";
-import { Reveal } from "@/components/MotionPrimitives";
 import { LiquidGlassFAQ } from "@/components/LiquidGlassFAQ";
+import StepsFlow, { type StepItem } from "@/components/StepsFlow";
 
 export const metadata: Metadata = {
   title: "Advisory Services",
@@ -15,6 +12,25 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
+  const serviceSteps: StepItem[] = servicesData.map((service) => ({
+    id: service.id,
+    number: service.number,
+    title: service.title,
+    paragraphs: service.fullDescription,
+    bulletsHeading: "What You Receive",
+    bullets: service.whatYouReceive,
+    primaryCta: {
+      label: "Schedule a Consultation",
+      href: "/contact-john-real-estate-thane/",
+    },
+    secondaryCta: {
+      label: siteConfig.phones[0].label,
+      href: siteConfig.phones[0].tel,
+    },
+    image: service.image,
+    alt: service.imageAlt,
+  }));
+
   return (
     <div className="bg-ivory">
       {/* Editorial Header */}
@@ -47,98 +63,45 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Services Alternating Editorial Sections */}
-      <section className="py-16 lg:py-24">
-        <div className="editorial-container space-y-20 lg:space-y-28">
-          {servicesData.map((service, index) => {
-            const reverse = index % 2 === 1;
-            return (
-              <Reveal key={service.id}>
-                <article
-                  id={service.id}
-                  className="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center pb-20 lg:pb-28 border-b border-hairline last:border-b-0 last:pb-0"
-                >
-                  {/* Image */}
-                  <div
-                    className={`lg:col-span-6 ${
-                      reverse ? "lg:order-2" : "lg:order-1"
-                    }`}
-                  >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-stone">
-                      <Image
-                        src={service.image}
-                        alt={service.imageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div
-                    className={`lg:col-span-6 space-y-6 ${
-                      reverse ? "lg:order-1" : "lg:order-2"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
-                        {service.number}
-                      </span>
-                      <span className="h-px w-8 bg-bronze/60" />
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-                        Advisory Service
-                      </span>
-                    </div>
-
-                    <h2 className="font-serif text-3xl sm:text-4xl font-medium text-charcoal">
-                      {service.title}
-                    </h2>
-
-                    <div className="space-y-3 text-base leading-relaxed text-charcoal/85">
-                      {service.fullDescription.map((para, i) => (
-                        <p key={i}>{para}</p>
-                      ))}
-                    </div>
-
-                    <div className="pt-2 space-y-3">
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-charcoal">
-                        What You Receive
-                      </h3>
-                      <ul className="space-y-2.5">
-                        {service.whatYouReceive.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-3 text-sm leading-relaxed text-muted"
-                          >
-                            <Check className="h-4 w-4 text-bronze shrink-0 mt-1" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="pt-4 flex flex-wrap items-center gap-4">
-                      <Link
-                        href="/contact-john-real-estate-thane/"
-                        className="inline-flex items-center gap-2 bg-charcoal text-ivory px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] hover:bg-bronze transition-colors"
-                      >
-                        <span>Schedule a Consultation</span>
-                        <ArrowUpRight className="h-4 w-4" />
-                      </Link>
-                      <a
-                        href={siteConfig.phones[0].tel}
-                        className="inline-flex items-center gap-2 border border-hairline px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-charcoal hover:border-charcoal transition-colors"
-                      >
-                        <Phone className="h-3.5 w-3.5 text-bronze" />
-                        <span>{siteConfig.phones[0].label}</span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+      {/* Services Guidance Flow (All 8 Advisory Services via StepsFlow) */}
+      <section className="py-16 lg:py-24 bg-ivory">
+        <div className="editorial-container">
+          <StepsFlow
+            steps={serviceSteps}
+            accentColor="#A88B63"
+            lineColor="#E2DFD7"
+            cornerMaskColor="#F7F6F2"
+            numberColor="#A88B63"
+            titleColor="#20211F"
+            textColor="#20211FD9"
+            numberFont={{
+              fontFamily: "var(--font-serif), Georgia, serif",
+              fontSize: 88,
+              fontWeight: 400,
+              lineHeight: "1.05",
+              letterSpacing: "-0.02em",
+            }}
+            titleFont={{
+              fontFamily: "var(--font-serif), Georgia, serif",
+              fontSize: 34,
+              fontWeight: 500,
+              lineHeight: "1.2",
+              letterSpacing: "-0.01em",
+            }}
+            textFont={{
+              fontFamily: "var(--font-sans), system-ui, sans-serif",
+              fontSize: 15,
+              fontWeight: 400,
+              lineHeight: "1.65",
+            }}
+            numberTitleGap={20}
+            titleTextGap={16}
+            gridGap={64}
+            imageRadius={12}
+            lineWidth={6}
+            dotSize={20}
+            cornerRadius={44}
+          />
         </div>
       </section>
 

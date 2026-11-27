@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import {
   Phone,
   Mail,
-  MapPin,
   Clock,
   ShieldCheck,
   MessageCircle,
-  ExternalLink,
 } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { InquiryForm } from "@/components/InquiryForm";
@@ -90,6 +88,32 @@ export default function ContactPage() {
                 </a>
               </div>
 
+              {/* Working Hours & MahaRERA */}
+              <div className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div className="flex items-start gap-2.5">
+                  <Clock className="h-4 w-4 text-bronze shrink-0 mt-0.5" />
+                  <div>
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                      Working Hours
+                    </span>
+                    <span className="text-charcoal font-medium">
+                      {siteConfig.workingHours}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <ShieldCheck className="h-4 w-4 text-bronze shrink-0 mt-0.5" />
+                  <div>
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                      MahaRERA Registration
+                    </span>
+                    <span className="text-charcoal font-medium">
+                      {siteConfig.mahareraNumber}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
               <div className="pt-1 flex flex-wrap gap-3">
                 <a
                   href={siteConfig.whatsappUrl}
@@ -107,66 +131,6 @@ export default function ContactPage() {
                   <Phone className="h-4 w-4" />
                   Call {siteConfig.phones[0].label}
                 </a>
-              </div>
-            </div>
-
-            {/* Both Office Locations with Google Maps Links */}
-            <div className="pt-8 border-t border-hairline space-y-6">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
-                Our Offices
-              </span>
-              {siteConfig.offices.map((office) => (
-                <div
-                  key={office.name}
-                  className="bg-white border border-hairline p-5 space-y-2.5"
-                >
-                  <div className="flex items-start gap-2.5">
-                    <MapPin className="h-4 w-4 text-bronze shrink-0 mt-1" />
-                    <div>
-                      <h2 className="font-serif text-xl font-medium text-charcoal">
-                        {office.name}
-                      </h2>
-                      <p className="mt-1 text-sm leading-relaxed text-muted">
-                        {office.fullAddress}
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href={office.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 pl-6 text-xs font-semibold uppercase tracking-[0.14em] text-bronze-dark hover:text-charcoal transition-colors"
-                  >
-                    <span>Open in Google Maps</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              ))}
-            </div>
-
-            {/* Working Hours & MahaRERA */}
-            <div className="pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div className="flex items-start gap-2.5">
-                <Clock className="h-4 w-4 text-bronze shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-                    Working Hours
-                  </span>
-                  <span className="text-charcoal font-medium">
-                    {siteConfig.workingHours}
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-bronze shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-                    MahaRERA Registration
-                  </span>
-                  <span className="text-charcoal font-medium">
-                    {siteConfig.mahareraNumber}
-                  </span>
-                </div>
               </div>
             </div>
           </div>

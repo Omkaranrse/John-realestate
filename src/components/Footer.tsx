@@ -2,9 +2,7 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { BrandLogo } from "./Logo";
 
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -558,24 +556,6 @@ export function Footer() {
       style={vars as React.CSSProperties}
     >
       <div className="fffp-in">
-        {/* Top Brand Intro Row */}
-        <div className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/10">
-          <div className="space-y-4 max-w-xl">
-            <BrandLogo variant="light" />
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">
-              {siteConfig.tagline}
-            </p>
-            <p className="text-sm leading-relaxed text-ivory/75">
-              {siteConfig.shortFooterDescription}
-            </p>
-          </div>
-
-          <div className="inline-flex items-center gap-2.5 border border-white/15 px-4 py-2.5 text-xs text-ivory/90 self-start lg:self-end">
-            <ShieldCheck className="h-4 w-4 text-bronze shrink-0" />
-            <span>MahaRERA Reg No: {siteConfig.mahareraNumber}</span>
-          </div>
-        </div>
-
         {/* Navigation & Office Columns */}
         <div className="fffp-cols">
           {FOOTER_COLUMNS.map((col) => (

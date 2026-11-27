@@ -252,17 +252,6 @@ export function InquiryForm({
             ? "Request Project Details"
             : "Schedule a Consultation")}
       </button>
-
-      <div className="pt-1 flex items-center justify-between text-[11px] text-muted">
-        <span>Demo preview form — direct advisory available 10 AM – 7 PM</span>
-        <a
-          href={siteConfig.phones[1].tel}
-          className="inline-flex items-center gap-1 text-charcoal hover:text-bronze-dark font-medium"
-        >
-          <Phone className="h-3 w-3 text-bronze" />
-          {siteConfig.phones[1].label}
-        </a>
-      </div>
     </form>
   );
 }

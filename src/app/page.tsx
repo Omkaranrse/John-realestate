@@ -19,6 +19,7 @@ import { PropertyCard } from "@/components/PropertyCard";
 import { TeamCard } from "@/components/TeamCard";
 import { PinfoldReviews } from "@/components/PinfoldReviews";
 import { Reveal } from "@/components/MotionPrimitives";
+import LiquidGlassButtons from "@/components/LiquidGlassButtons";
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} | Real Estate Advisory in Thane, Mumbai & Beyond`,
@@ -109,19 +110,28 @@ export default function HomePage() {
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
-              <Link
-                href="/properties/"
-                className="group inline-flex items-center justify-center gap-2.5 bg-[#F7F6F2] text-[#20211F] px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] hover:bg-[#C6A97A] hover:text-white transition-all duration-300 shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
-              >
-                <span>Explore Properties</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-              <Link
-                href="/contact-john-real-estate-thane/"
-                className="inline-flex items-center justify-center border border-white/30 bg-white/[0.06] backdrop-blur-md px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white hover:bg-white hover:text-[#20211F] transition-all duration-300"
-              >
-                Speak With an Advisor
-              </Link>
+              <LiquidGlassButtons
+                label="Explore Properties"
+                link="/properties/"
+                icon="diagonal"
+                material="tinted"
+                surface="dark"
+                tint="#C6A97A"
+                textColor="#FFFFFF"
+                padding="16px 28px"
+                font={{ fontSize: 15, fontWeight: 600, letterSpacing: "0.01em" }}
+              />
+              <LiquidGlassButtons
+                label="Speak With an Advisor"
+                link="/contact-john-real-estate-thane/"
+                icon="chevron"
+                material="clear"
+                surface="dark"
+                tint="#FFFFFF"
+                textColor="#F6F7FA"
+                padding="16px 28px"
+                font={{ fontSize: 15, fontWeight: 600, letterSpacing: "0.01em" }}
+              />
             </div>
           </div>
         </div>
